@@ -1,6 +1,6 @@
 {
   "name": "elili-view",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explores a large graph level by level, with the evidence and provenance behind each link.",
   "keywords": [
     "graph",
@@ -48,11 +48,12 @@
     "check": "npm run lint && npm run test && npm run build",
     "bench": "npm run build && node bench/render.mjs",
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "npm run check",
+    "test:browser": "node test/browser.mjs"
   },
   "dependencies": {
-    "elili-core": "^0.1.0",
-    "elili-graphology": "^0.1.0",
+    "elili-core": "^0.1.1",
+    "elili-graphology": "^0.1.1",
     "graphology": "^0.26.0",
     "sigma": "^4.1.4"
   },

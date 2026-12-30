@@ -1,6 +1,6 @@
 {
   "name": "elili-graphology",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Converts elili-core graphs to Graphology and arranges them with a repeatable ForceAtlas2 layout.",
   "keywords": [
     "graph",
@@ -48,7 +48,7 @@
     "prepublishOnly": "npm run check"
   },
   "dependencies": {
-    "elili-core": "^0.1.0",
+    "elili-core": "^0.1.1",
     "graphology": "^0.26.0",
     "graphology-layout-forceatlas2": "^0.10.1",
     "graphology-types": "^0.24.8"

@@ -23,6 +23,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: scripts/smoke.sh
+      - name: the built viewer, in a browser
+        run: |
+          npx playwright-core install --with-deps chromium
+          timeout -s KILL 240 npm run test:browser -w elili-view
       - name: the third-party notices are those of the bundle
         run: git diff --exit-code -- packages/view/THIRD_PARTY.md
       - name: no known vulnerability in what is shipped

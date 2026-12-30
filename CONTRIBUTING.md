@@ -10,12 +10,14 @@ Node 22 or later.
 ```sh
 npm ci --ignore-scripts
 npm run check          # lint, tests and build of the three packages
+npm run test:browser -w elili-view   # drives the built viewer in Chromium
 scripts/smoke.sh       # packs them, installs them in an empty project, runs them
 scripts/reproduce.sh   # two clean builds of a commit give the same tarballs
 ```
 
 CI runs the same commands. `npm run bench` in `packages/graphology` and
-`packages/view` measures; the second needs a Chromium, named by `CHROME`.
+`packages/view` measures. The browser test and the second bench use the Chromium that
+`npx playwright-core install chromium` installs, or the one `CHROME` names.
 
 ## Pull requests
 

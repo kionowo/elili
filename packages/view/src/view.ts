@@ -11,7 +11,7 @@ import {
 import { layoutLevel, toGraphology, type Positions } from "elili-graphology";
 import Sigma, { DEFAULT_STYLES } from "sigma";
 import type { AbstractGraph } from "graphology-types";
-import { folderOf, folderOfBubble, folderTrail, folderView, GROUP_KIND, hasFolders, type FolderView } from "./groups.js";
+import { folderOf, folderOfBubble, folderTrail, folderView, hasFolders, type FolderView } from "./groups.js";
 import { fallbackSections, provenanceSections, safeHref } from "./evidence-panel.js";
 import { filterChoices, nodeHidden, resolutionOf, type Filters } from "./filters.js";
 import { graphIssues, NodeRegistry, scopeKey, scopeModel, type KnownNode, type Scope } from "./levels.js";
@@ -127,6 +127,8 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
   let given: GraphModel | undefined;
   let givenEdges: Map<string, GraphEdge> | undefined;
   let descending = false;
+  /** Whether a node on screen is a folder made here. Its kind cannot tell: the data may use any. */
+  const isBubble = (id: string): boolean => found?.members.has(id) ?? false;
   let canGroup = false;
   /** Colours of `attributes.group` in the view on screen, largest first. */
   let groupColours = new Map<string, { colour: string; count: number }>();
@@ -139,6 +141,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
   };
 
   const issues = graphIssues(leveled);
+  const canDraw = document.createElement("canvas").getContext("webgl2") !== null;
   const banners = notices(leveled);
   chip.hidden = banners.length === 0;
   chip.textContent = `ⓘ ${summary(leveled)} ▾`;
@@ -195,7 +198,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
   }
 
   async function show(target: Scope, reveal?: string): Promise<boolean> {
-    if (destroyed || issues.length > 0) return false;
+    if (destroyed || issues.length > 0 || !canDraw) return false;
     navigation.abort();
     navigation = new AbortController();
     const { signal } = navigation;
@@ -249,7 +252,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
     graph.updateEachNodeAttributes((id, attributes) => {
       // A group is as large as what it holds.
       const size =
-        attributes.kind === GROUP_KIND ? 4 + 2.5 * Math.log2(attributes.attributes.members) : base + growth * Math.log2(1 + graph.degree(id));
+        isBubble(id) ? 4 + 2.5 * Math.log2(attributes.attributes.members) : base + growth * Math.log2(1 + graph.degree(id));
       return { ...attributes, ...start[id], size, baseSize: size, label: attributes.label ?? id };
     });
     graph.updateEachEdgeAttributes((_id, attributes) => {
@@ -624,7 +627,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
       ...(ref.type === "node" ? linkSwitches(ref.id) : []),
       ...(listing?.subfolders ?? []),
       ...renderSections(sections),
-      ...(element.kind === GROUP_KIND ? [] : renderSections(provenanceOf(element))),
+      ...(isBubble(element.id) ? [] : renderSections(provenanceOf(element))),
     );
   }
 
@@ -650,7 +653,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
 
   function renderPanels(model: GraphModel): void {
     // Folder bubbles are a way in, not a kind to filter out.
-    const choices = filterChoices({ ...model, nodes: model.nodes.filter((node) => node.kind !== GROUP_KIND) });
+    const choices = filterChoices({ ...model, nodes: model.nodes.filter((node) => !isBubble(node.id)) });
     const checkbox = (text: string, checked: boolean, change: (checked: boolean) => void) => {
       const box = el("input", { type: "checkbox", checked });
       box.onchange = () => {
@@ -717,7 +720,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
     else details.append(legend);
     if (found) {
       for (const node of model.nodes) {
-        if (node.kind !== GROUP_KIND || node.attributes?.border) continue;
+        if (!isBubble(node.id) || node.attributes?.border) continue;
         entries.set(node.label ?? node.id, colorOf(node));
         ids.set(node.label ?? node.id, node.id);
       }
@@ -844,7 +847,7 @@ export function mount(container: HTMLElement, options: MountOptions): EliliView 
   window.addEventListener("keydown", onKey);
 
   if (issues.length > 0) fail("This graph cannot be drawn", issues);
-  else if (!document.createElement("canvas").getContext("webgl2")) fail("WebGL is not available", ["This viewer needs WebGL 2 to draw."]);
+  else if (!canDraw) fail("WebGL is not available", ["This viewer needs WebGL 2 to draw."]);
   else void show({ level: 0 });
 
   return {

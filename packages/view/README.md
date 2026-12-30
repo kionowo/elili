@@ -24,7 +24,7 @@ Without a bundler, one script does the same and defines `window.Elili`:
 
 ```html
 <div id="view" style="height: 100vh"></div>
-<script src="https://unpkg.com/elili-view@0.1.0/dist/elili-view.min.js"></script>
+<script src="https://unpkg.com/elili-view@0.1.1/dist/elili-view.min.js"></script>
 <script>
   Elili.mount(document.getElementById("view"), { graph });
 </script>
