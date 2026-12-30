@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elili demo</title>
+<style>html,body{margin:0;height:100%}body{display:flex;flex-direction:column;font:14px system-ui,sans-serif}#view{flex:1;min-height:0}
+p{margin:0;padding:6px 8px}@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}}</style>
+<p>An invented city. <label>Or open a LeveledGraph JSON file (read here, sent nowhere): <input id="file" type="file" accept="application/json"></label> <span id="error" role="alert"></span></p>
+<div id="view"></div>
+<script src="../dist/elili-view.min.js"></script>
+<script src="city.js"></script>
+<script src="demo.js"></script>

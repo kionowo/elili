@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+# Personal dev setup (agent instructions and tool wiring), never shared.
+/AGENTS.md
+/.trail/
+/graft/
+/.ignore
+/.mcp.json
+/.claude/

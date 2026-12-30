@@ -1,0 +1,65 @@
+{
+  "name": "elili-graphology",
+  "version": "0.1.0",
+  "description": "Converts elili-core graphs to Graphology and arranges them with a repeatable ForceAtlas2 layout.",
+  "keywords": [
+    "graph",
+    "graphology",
+    "forceatlas2",
+    "layout",
+    "deterministic",
+    "visualization"
+  ],
+  "license": "Apache-2.0",
+  "author": "Kionowo",
+  "homepage": "https://github.com/kionowo/elili/tree/main/packages/graphology#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kionowo/elili.git",
+    "directory": "packages/graphology"
+  },
+  "bugs": {
+    "url": "https://github.com/kionowo/elili/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "jest --runInBand",
+    "lint": "eslint src --ext .ts",
+    "check": "npm run lint && npm run test && npm run build",
+    "bench": "npm run build && node bench/layout.mjs",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "elili-core": "^0.1.0",
+    "graphology": "^0.26.0",
+    "graphology-layout-forceatlas2": "^0.10.1",
+    "graphology-types": "^0.24.8"
+  },
+  "devDependencies": {
+    "@types/jest": "~30.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "eslint": "^9.39.1",
+    "jest": "~30.2.0",
+    "ts-jest": "^29.4.5",
+    "typescript": "~5.9.3"
+  }
+}

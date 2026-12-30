@@ -1,0 +1,58 @@
+{
+  "name": "elili-core",
+  "version": "0.1.0",
+  "description": "A contract for graphs seen at several levels, with provenance and evidence. No dependency.",
+  "keywords": [
+    "graph",
+    "provenance",
+    "evidence",
+    "levels",
+    "visualization",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "author": "Kionowo",
+  "homepage": "https://github.com/kionowo/elili/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kionowo/elili.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/kionowo/elili/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "jest --runInBand",
+    "lint": "eslint src --ext .ts",
+    "check": "npm run lint && npm run test && npm run build",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@types/jest": "~30.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "eslint": "^9.39.1",
+    "jest": "~30.2.0",
+    "ts-jest": "^29.4.5",
+    "typescript": "~5.9.3"
+  }
+}

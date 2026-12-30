@@ -1,0 +1,70 @@
+{
+  "name": "elili-view",
+  "version": "0.1.0",
+  "description": "Explores a large graph level by level, with the evidence and provenance behind each link.",
+  "keywords": [
+    "graph",
+    "viewer",
+    "visualization",
+    "sigma",
+    "webgl",
+    "provenance",
+    "explorer"
+  ],
+  "license": "Apache-2.0",
+  "author": "Kionowo",
+  "homepage": "https://github.com/kionowo/elili/tree/main/packages/view#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kionowo/elili.git",
+    "directory": "packages/view"
+  },
+  "bugs": {
+    "url": "https://github.com/kionowo/elili/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./standalone": "./dist/elili-view.min.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json && node build.mjs",
+    "test": "jest --runInBand",
+    "lint": "eslint src --ext .ts",
+    "check": "npm run lint && npm run test && npm run build",
+    "bench": "npm run build && node bench/render.mjs",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "elili-core": "^0.1.0",
+    "elili-graphology": "^0.1.0",
+    "graphology": "^0.26.0",
+    "sigma": "^4.1.4"
+  },
+  "devDependencies": {
+    "@types/jest": "~30.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.1",
+    "jest": "~30.2.0",
+    "playwright-core": "^1.66.1",
+    "ts-jest": "^29.4.5",
+    "typescript": "~5.9.3"
+  }
+}
